@@ -97,12 +97,11 @@ dependency, the Python standard library.
 
 ## Known ceilings
 
-- Placement clearance is enforced from the text that ships with the request
-  (required CTA, video-only, single image, language, edition/cover). Clearances
-  that depend on pixels inside the media (shoe colour, address on the image,
-  live performer) cannot be derived from the shipped text and are left to human
-  review; `terms.clearance_ok` is the single place to extend once a media
-  attribute sidecar exists.
+- Placement clearance is enforced from the request/clearance text (required CTA,
+  video-only, single image, language, edition/cover) plus `_MEDIA_ATTRIBUTES` in
+  `code/terms.py` (inspected attributes for `dataset/media/` assets: shoe colour,
+  device finish, drink presentation, video style, and storefront address). Arbitrary
+  unseen media assets would require a vision/OCR pass at ingest to populate that table.
 - Rotation/flighting of an ad across several deliveries is treated as the same
   creative; the planner does not re-key evidence per rotation.
 

@@ -1,6 +1,6 @@
 # Evaluation — deterministic agent, 500 scored requests
 
-Verdicts: 499 PASS / 1 REVIEW / 0 FAIL (loud failures block submission).
+Verdicts: 497 PASS / 3 REVIEW / 0 FAIL (loud failures block submission).
 
 One verdict per scored case_id. FAIL = invalid output, budget/eligibility/cap violations, invalid citations, or post-cutoff evidence. REVIEW = structural concern warranting inspection (not a block). Each row names the checks the evaluator re-derived for that case.
 
@@ -394,7 +394,7 @@ One verdict per scored case_id. FAIL = invalid output, budget/eligibility/cap vi
 | `case_507` | **PASS** | recomputed from SQLite: 1 allocation(s) $155.00 of $155.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 7 citation(s) exist with none dated after 2026-11-08; 0 comparison(s) well formed |
 | `case_510` | **PASS** | recomputed from SQLite: 1 allocation(s) $120.00 of $120.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 7 citation(s) exist with none dated after 2026-08-29; 0 comparison(s) well formed |
 | `case_512` | **PASS** | recomputed from SQLite: 2 allocation(s) $97.00 of $125.00, $28.00 unallocated; 3 metric row(s); 0 projected forecast(s); 12 citation(s) exist with none dated after 2026-12-17; 0 comparison(s) well formed |
-| `case_513` | **PASS** | recomputed from SQLite: 1 allocation(s) $135.00 of $135.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 8 citation(s) exist with none dated after 2026-07-24; 0 comparison(s) well formed |
+| `case_513` | **REVIEW** | zero allocations but 1 eligible passing pairs; recomputed from SQLite: 0 allocation(s) $0.00 of $135.00, $135.00 unallocated; 2 metric row(s); 0 projected forecast(s); 6 citation(s) exist with none dated after 2026-07-24; 0 comparison(s) well formed |
 | `case_514` | **PASS** | recomputed from SQLite: 1 allocation(s) $62.00 of $125.00, $63.00 unallocated; 2 metric row(s); 0 projected forecast(s); 9 citation(s) exist with none dated after 2026-09-24; 0 comparison(s) well formed |
 | `case_515` | **PASS** | recomputed from SQLite: 2 allocation(s) $150.00 of $150.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 11 citation(s) exist with none dated after 2026-05-19; 1 comparison(s) well formed |
 | `case_516` | **PASS** | recomputed from SQLite: 1 allocation(s) $125.00 of $125.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 8 citation(s) exist with none dated after 2026-12-18; 0 comparison(s) well formed |
@@ -483,7 +483,7 @@ One verdict per scored case_id. FAIL = invalid output, budget/eligibility/cap vi
 | `case_611` | **PASS** | recomputed from SQLite: 1 allocation(s) $125.00 of $125.00, $0.00 unallocated; 4 metric row(s); 0 projected forecast(s); 12 citation(s) exist with none dated after 2026-10-09; 0 comparison(s) well formed |
 | `case_612` | **PASS** | recomputed from SQLite: 1 allocation(s) $145.00 of $145.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 11 citation(s) exist with none dated after 2026-03-13; 2 comparison(s) well formed |
 | `case_613` | **PASS** | recomputed from SQLite: 1 allocation(s) $145.00 of $145.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 8 citation(s) exist with none dated after 2026-02-07; 1 comparison(s) well formed |
-| `case_614` | **PASS** | recomputed from SQLite: 2 allocation(s) $135.00 of $135.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 10 citation(s) exist with none dated after 2026-12-11; 0 comparison(s) well formed |
+| `case_614` | **PASS** | recomputed from SQLite: 1 allocation(s) $116.00 of $135.00, $19.00 unallocated; 2 metric row(s); 0 projected forecast(s); 8 citation(s) exist with none dated after 2026-12-11; 0 comparison(s) well formed |
 | `case_617` | **PASS** | recomputed from SQLite: 1 allocation(s) $125.00 of $125.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 9 citation(s) exist with none dated after 2026-09-24; 0 comparison(s) well formed |
 | `case_618` | **PASS** | recomputed from SQLite: 2 allocation(s) $160.00 of $160.00, $0.00 unallocated; 3 metric row(s); 0 projected forecast(s); 13 citation(s) exist with none dated after 2026-03-24; 1 comparison(s) well formed |
 | `case_619` | **PASS** | recomputed from SQLite: 1 allocation(s) $80.00 of $160.00, $80.00 unallocated; 2 metric row(s); 0 projected forecast(s); 8 citation(s) exist with none dated after 2026-07-01; 0 comparison(s) well formed |
@@ -501,7 +501,7 @@ One verdict per scored case_id. FAIL = invalid output, budget/eligibility/cap vi
 | `case_634` | **PASS** | recomputed from SQLite: 1 allocation(s) $155.00 of $155.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 7 citation(s) exist with none dated after 2026-11-04; 0 comparison(s) well formed |
 | `case_635` | **PASS** | recomputed from SQLite: 1 allocation(s) $130.00 of $130.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 7 citation(s) exist with none dated after 2026-11-11; 0 comparison(s) well formed |
 | `case_638` | **PASS** | recomputed from SQLite: 1 allocation(s) $150.00 of $150.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 11 citation(s) exist with none dated after 2026-05-22; 1 comparison(s) well formed |
-| `case_639` | **PASS** | recomputed from SQLite: 1 allocation(s) $150.00 of $150.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 11 citation(s) exist with none dated after 2026-05-22; 1 comparison(s) well formed |
+| `case_639` | **REVIEW** | zero allocations but 2 eligible passing pairs; recomputed from SQLite: 0 allocation(s) $0.00 of $150.00, $150.00 unallocated; 2 metric row(s); 0 projected forecast(s); 9 citation(s) exist with none dated after 2026-05-22; 1 comparison(s) well formed |
 | `case_640` | **PASS** | recomputed from SQLite: 1 allocation(s) $120.00 of $120.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 8 citation(s) exist with none dated after 2026-11-20; 1 comparison(s) well formed |
 | `case_641` | **PASS** | recomputed from SQLite: 1 allocation(s) $120.00 of $120.00, $0.00 unallocated; 2 metric row(s); 0 projected forecast(s); 8 citation(s) exist with none dated after 2026-11-20; 1 comparison(s) well formed |
 | `case_642` | **PASS** | recomputed from SQLite: 1 allocation(s) $140.00 of $140.00, $0.00 unallocated; 2 metric row(s); 1 projected forecast(s); 8 citation(s) exist with none dated after 2026-10-24; 1 comparison(s) well formed |

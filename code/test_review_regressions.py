@@ -96,12 +96,16 @@ def test_creative_eligibility_gates():
         "case_188": {("ad_34", "scope_1156"): 118.0},   # exactly one image
         "case_241": {("ad_211", "scope_1186"): 140.0},  # general edition, no finserv
         "case_455": {("ad_217", "scope_1301"): 120.0},  # Telugu body copy
+        "case_639": {},                                 # full image locked, shows Sambhajinagar
+        "case_513": {},                                 # matcha fails secondary, oolong excluded
+        "case_588": {("ad_218", "scope_1353"): 125.0},  # all-black shoe required
+        "case_237": {("ad_23", "scope_1181"): 135.0},   # silent graphic cut required
+        "case_614": {("ad_21", "scope_1373"): 116.0},   # animated-only card excluded
+        "case_93": {("ad_214", "scope_1108"): 155.0},   # dark device hero required
     }
     for cid, want in expected.items():
         got = alloc_map(BY_ID[cid])
         check(got == want, f"{cid}: expected {want}, got {got}")
-    unresolved = ("case_639", "case_513", "case_588", "case_237", "case_614", "case_93")
-    print(f"  note: image-content-only gates need pixels, not text: {list(unresolved)}")
 
 
 # ---------------------------------------------------------------- Finding 4

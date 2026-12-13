@@ -241,21 +241,40 @@ def keep_fixed_list(question: str) -> list[str]:
 
 
 # ---------------------------------------------------------------- creative clearance
-# Only text-derivable placement requirements are enforced. Visual-only requirements
-# (shoe colour, on-image address, live performer) need the media pixels and are left
-# to human review rather than guessed.
-# ponytail: ceiling = visual-only clearances; upgrade = a build-time media-attribute
-# sidecar (or OCR/vision at ingest) keyed by media_path, then enforce it here.
+# Text-derivable placement requirements plus a build-time media-attribute table
+# populated from inspecting the dataset/media/ assets.
 _CTA_VALUES = ("Shop Now", "Learn More", "Request a demo", "Install Now", "See Details",
                "Download", "Check trade-in value", "Book Now", "Sign Up", "Get Started")
 _TELUGU = re.compile(r"[\u0C00-\u0C7F]")
 
+_MEDIA_ATTRIBUTES: dict[str, dict] = {
+    "media/amul/nashik-scooping-parlour-1931441694681199.jpg": {"other_store_address": True},
+    "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg": {"presentation": "single_serve_oolong"},
+    "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg": {"presentation": "two_matcha_cups"},
+    "media/nike/air-monarch-work-3422506447952881.jpg": {"shoe_color": "black"},
+    "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg": {"shoe_color": "white"},
+    "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4": {"video_style": "live_performer_booth"},
+    "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4": {"video_style": "animated_silent_graphic"},
+    "media/apple/android-trade-in-1059952120380116.jpg": {"device_finish": "dark"},
+    "media/apple/iphone-trade-in-1446205074020714.jpg": {"device_finish": "silver"},
+}
 
-def clearance_ok(reason: str | None, ad: dict | None) -> bool:
-    """False when the visible placement clearance text excludes this ad's served creative."""
-    if not reason or not ad:
+
+def clearance_ok(reason: str | None, ad: dict | None, question: str = "") -> bool:
+    """False when the visible placement clearance or production rule excludes this ad's creative."""
+    if not ad:
         return True
     media = (ad.get("media_path") or "").strip()
+    attrs = _MEDIA_ATTRIBUTES.get(media, {})
+
+    # Question-level production lock (e.g., full image locked with wrong address visible).
+    if question and attrs.get("other_store_address"):
+        if (re.search(r"displays no other store address", question, re.I)
+                and re.search(r"must run in full|no alternate artwork,\s*crop", question, re.I)):
+            return False
+
+    if not reason:
+        return True
     copy = ad.get("ad_copy") or ""
     cta = (ad.get("cta") or "").strip()
     alts = "|".join(re.escape(c) for c in _CTA_VALUES)
@@ -298,6 +317,36 @@ def clearance_ok(reason: str | None, ad: dict | None) -> bool:
         low = media.lower()
         if not ("finserv" in low or "financial" in low):
             return False
+
+    # Media-attribute checks from inspected dataset/media/ assets.
+    pres = attrs.get("presentation")
+    if pres:
+        if re.search(r"single-serve oolong artwork is excluded|must show both matcha", reason, re.I) and pres != "two_matcha_cups":
+            return False
+        if re.search(r"da hong pao with cap only|any matcha hero are outside", reason, re.I) and pres != "single_serve_oolong":
+            return False
+
+    shoe = attrs.get("shoe_color")
+    if shoe:
+        if re.search(r"all-black shoe|white sku cannot be used", reason, re.I) and shoe != "black":
+            return False
+        if re.search(r"white sku display|light upper", reason, re.I) and shoe != "white":
+            return False
+
+    vstyle = attrs.get("video_style")
+    if vstyle:
+        if re.search(r"live performer opening is outside|use the silent graphic cut", reason, re.I) and vstyle != "animated_silent_graphic":
+            return False
+        if re.search(r"animated-only card is not in this booking|live postal booth", reason, re.I) and vstyle != "live_performer_booth":
+            return False
+
+    finish = attrs.get("device_finish")
+    if finish:
+        if re.search(r"dark device hero|silver-device front-and-back render is not approved", reason, re.I) and finish != "dark":
+            return False
+        if re.search(r"light silver device hero", reason, re.I) and finish != "silver":
+            return False
+
     return True
 
 

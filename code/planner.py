@@ -60,10 +60,10 @@ class Planner:
     def _limit_row(self, ad_id, scope_id, as_of):
         return self.ev.ad_limit(ad_id, scope_id, as_of)
 
-    def _clearance_ok(self, ad_id, scope_id, as_of):
+    def _clearance_ok(self, ad_id, scope_id, as_of, question=""):
         """The visible placement clearance must not exclude this ad's served creative."""
         limit = self._limit_row(ad_id, scope_id, as_of)
-        return terms.clearance_ok(limit["reason"] if limit else None, self.ev.ad(ad_id))
+        return terms.clearance_ok(limit["reason"] if limit else None, self.ev.ad(ad_id), question)
 
     def _segments_visible(self, delivery_ids, as_of):
         out = []
@@ -227,7 +227,7 @@ class Planner:
                 seen, usable = set(), True
                 for component in components:
                     scope_id = scope_for(component)
-                    if not scope_id or not self._clearance_ok(component["ad_id"], scope_id, req["as_of"]):
+                    if not scope_id or not self._clearance_ok(component["ad_id"], scope_id, req["as_of"], req["question"]):
                         usable = False
                         break
                     key = (component["ad_id"], scope_id)
@@ -553,7 +553,7 @@ class Planner:
                 continue
             slot = ev.slot(ad_id, scope_id, req)
             if slot["deliveries"]:
-                slot["clearance_ok"] = self._clearance_ok(ad_id, scope_id, as_of)
+                slot["clearance_ok"] = self._clearance_ok(ad_id, scope_id, as_of, req["question"])
                 pair_slots[(ad_id, scope_id)] = slot
         report_refs = self._report_refs(req, pair_slots)
 

@@ -15,4 +15,4 @@ The planner is a deterministic, standard-library-only program. It calls no model
 - Input tokens: 0. Output tokens: 0. Total tokens: 0 (average 0.00 tokens per request across the 500 scored requests).
 - Estimated total cost: $0.00. Estimated cost per request: $0.00.
 - No per-model breakdown is needed: no provider or model is used, and there is no sampling or nondeterminism to reproduce.
-- Reproducibility: rerunning the command reproduces `output.csv` byte for byte (sha256 `c373fdb76bb257c223f176c00e37aa48212c8fe6a7c1e36e2b16f0aad6b3f150`, 500 rows), so no sampling or provider nondeterminism affects the submission.
+- Reproducibility: rerunning the command reproduces `output.csv` byte for byte (sha256 `6775f19a6367fbd9d23bbea964c3866bb95c18b8b73cf9e531563644d5bad751`, 500 rows), so no sampling or provider nondeterminism affects the submission.
