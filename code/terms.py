@@ -23,6 +23,7 @@ FAMILIES = [
     ("rollout_plus_test", r"assess a separate test slot|design a comparison|propose one follow-up a/b test|recommend a comparison|recommend a test that could"),
     ("creative_revision", r"whether to revise the next creative|what should happen to the test|propose one way to reduce the return risk"),
     ("creative_selection", r"which version should we fund|credits a single creative edit|which creative earns the next|which existing ad can we fund|what can we claim and where|decide what can go live today"),
+    ("fixed_booking_options", r"fixed booking options?"),
     ("generic_fund", r"."),
 ]
 
@@ -237,3 +238,107 @@ def keep_fixed_list(question: str) -> list[str]:
     body = re.sub(r"\s+", " ", m.group(1)).strip(" .")
     parts = [p.strip() for p in re.split(r",|\band\b", body) if p.strip()]
     return parts or []
+
+
+# ---------------------------------------------------------------- creative clearance
+# Only text-derivable placement requirements are enforced. Visual-only requirements
+# (shoe colour, on-image address, live performer) need the media pixels and are left
+# to human review rather than guessed.
+# ponytail: ceiling = visual-only clearances; upgrade = a build-time media-attribute
+# sidecar (or OCR/vision at ingest) keyed by media_path, then enforce it here.
+_CTA_VALUES = ("Shop Now", "Learn More", "Request a demo", "Install Now", "See Details",
+               "Download", "Check trade-in value", "Book Now", "Sign Up", "Get Started")
+_TELUGU = re.compile(r"[\u0C00-\u0C7F]")
+
+
+def clearance_ok(reason: str | None, ad: dict | None) -> bool:
+    """False when the visible placement clearance text excludes this ad's served creative."""
+    if not reason or not ad:
+        return True
+    media = (ad.get("media_path") or "").strip()
+    copy = ad.get("ad_copy") or ""
+    cta = (ad.get("cta") or "").strip()
+    alts = "|".join(re.escape(c) for c in _CTA_VALUES)
+
+    required_cta = re.search(
+        rf"(?:uses?|requires?|with)\s+(?:the\s+)?(?:low-commitment\s+)?({alts})\b", reason, re.I)
+    if not required_cta:
+        required_cta = re.search(rf"\b({alts})\s+(?:button|action)\b", reason, re.I)
+    if required_cta and cta and cta.lower() != required_cta.group(1).lower():
+        return False
+
+    if re.search(r"caption-only placement|send no attached image or video|temporary text placement",
+                 reason, re.I) and media:
+        return False
+
+    if re.search(r"in the video itself|video clearance|maximum \d+-second video slot",
+                 reason, re.I) and ".mp4" not in media.lower():
+        return False
+
+    if re.search(r"accepts exactly one image|multiple colorways is not the accepted render",
+                 reason, re.I):
+        if len([line for line in media.splitlines() if line.strip()]) != 1:
+            return False
+
+    lang = re.search(r"requires? .*? in (Telugu|English) body copy|only the (Telugu|English) body copy",
+                     reason, re.I)
+    if lang:
+        want = (lang.group(1) or lang.group(2)).lower()
+        if want == "telugu" and not _TELUGU.search(copy):
+            return False
+        if want == "english" and _TELUGU.search(copy):
+            return False
+
+    if re.search(r"general (?:engineering )?PDF|general edition|no .?for Financial Services. label",
+                 reason, re.I):
+        low = media.lower()
+        if "finserv" in low or "financial" in low:
+            return False
+    if re.search(r"cleared only the financial-services PDF", reason, re.I):
+        low = media.lower()
+        if not ("finserv" in low or "financial" in low):
+            return False
+    return True
+
+
+# ---------------------------------------------------------------- discrete fixed options
+def fixed_booking_options(question: str) -> dict | None:
+    """Parse non-proratable fixed booking options (standalone city buys plus a bundle).
+
+    Returns ``{"options": {name: {"components": [...]}}, "per_market_limit_pct": x|None}``
+    or ``None`` when the template is absent. Each component carries spend, orders, and the
+    option's own installs/uninstalls so the planner can solve the subset exactly.
+    """
+    if not re.search(r"fixed booking options?", question, re.I):
+        return None
+    options: dict[str, dict] = {}
+    standalone = re.compile(
+        r"([A-Z][A-Za-z\- ]{1,24}?):\s*spend \$([\d.]+) on (ad_\d+) in ([A-Za-z ]+?) for "
+        r"(\d+) qualifying orders from (\d+) installs with (\d+) expected uninstalls?", re.I)
+    for m in standalone.finditer(question):
+        options[m.group(1).strip()] = {"components": [{
+            "ad_id": m.group(3), "city": m.group(4).strip(), "spend_usd": float(m.group(2)),
+            "orders": int(m.group(5)), "installs": int(m.group(6)),
+            "uninstalls": int(m.group(7))}]}
+    bundle = re.search(
+        r"([A-Z][A-Za-z\- ]{1,24}?):\s*spend \$([\d.]+) on ([A-Za-z ]+?) (ad_\d+) for "
+        r"(\d+) qualifying orders and \$([\d.]+) on ([A-Za-z ]+?) (ad_\d+) for (\d+)", question, re.I)
+    if bundle:
+        components = [
+            {"ad_id": bundle.group(4), "city": bundle.group(3).strip(),
+             "spend_usd": float(bundle.group(2)), "orders": int(bundle.group(5))},
+            {"ad_id": bundle.group(8), "city": bundle.group(7).strip(),
+             "spend_usd": float(bundle.group(6)), "orders": int(bundle.group(9))},
+        ]
+        for m in re.finditer(r"(\d+) (?:uninstall[s]? )?from (\d+) ([A-Za-z ]+?) installs",
+                             question, re.I):
+            city = m.group(3).strip().lower()
+            for comp in components:
+                if comp["city"].lower().startswith(city):
+                    comp["installs"], comp["uninstalls"] = int(m.group(2)), int(m.group(1))
+        options[bundle.group(1).strip()] = {"components": components}
+    if len(options) < 2:
+        return None
+    per_market = re.search(r"(\d+)% uninstall cap in every funded market", question, re.I)
+    return {"options": options,
+            "per_market_limit_pct": float(per_market.group(1)) if per_market else None}

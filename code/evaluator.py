@@ -198,6 +198,79 @@ def evaluate(output_path="output.csv", eval_dir="evaluation"):
                 reasons.append(f"meets_limit/value null mismatch for {pair}")
                 loud.append(f"{cid}: meets_limit/value null mismatch {pair}")
 
+        # ---- substantive recomputation from SQLite (review Finding 4) ----
+        forecast_pairs = {(m.get("ad_variant_id"), m.get("scope", {}).get("scope_id"))
+                          for m in metrics if m.get("forecast")}
+        for m in metrics:
+            pair = (m.get("ad_variant_id"), m.get("scope", {}).get("scope_id"))
+            if pair not in eligible_pairs:
+                continue  # already failed as a non-eligible metric pair
+            slot = ev.slot(pair[0], pair[1], req)
+            got_primary, got_secondary = m.get("primary", {}), m.get("secondary", {})
+            for key in ("status", "value", "outcomes"):
+                if got_primary.get(key) != slot["primary"].get(key):
+                    verdict = "FAIL"
+                    reasons.append(f"primary {key} mismatch for {pair}")
+                    loud.append(f"{cid}: primary {key} mismatch {pair}")
+            for key in ("name", "status", "value", "operator", "limit", "meets_limit"):
+                if key in got_secondary and got_secondary.get(key) != slot["secondary"].get(key):
+                    verdict = "FAIL"
+                    reasons.append(f"secondary {key} mismatch for {pair}")
+                    loud.append(f"{cid}: secondary {key} mismatch {pair}")
+
+        # ---- funded pairs clear primary + secondary unless projected ----
+        for alloc in allocations:
+            pair = (alloc.get("ad_variant_id"), alloc.get("scope", {}).get("scope_id"))
+            if pair in forecast_pairs:
+                continue  # projected block/option funds are validated by their forecast
+            slot = ev.slot(pair[0], pair[1], req)
+            if slot["primary"]["status"] != "confirmed":
+                verdict = "FAIL"
+                reasons.append(f"funded pair {pair} has unconfirmed primary")
+                loud.append(f"{cid}: funded unconfirmed primary {pair}")
+            if not (slot["secondary"]["status"] == "confirmed"
+                    and slot["secondary"]["meets_limit"] is True):
+                verdict = "FAIL"
+                reasons.append(f"funded pair {pair} fails confirmed secondary limit")
+                loud.append(f"{cid}: funded secondary fail {pair}")
+
+        # ---- proposed test arithmetic ----
+        allocated_total = round(sum(float(a["allocation_usd"]) for a in allocations), 2)
+        for comp in comparisons:
+            if comp.get("status") != "proposed":
+                continue
+            if "available_for_test_usd" in comp:
+                want_available = round(budget - allocated_total, 2)
+                if abs(float(comp["available_for_test_usd"]) - want_available) > 0.005:
+                    verdict = "FAIL"
+                    reasons.append("proposed test available_for_test_usd does not reconcile")
+                    loud.append(f"{cid}: test-fit available mismatch")
+            if "estimated_cost_usd" in comp and "fits_budget" in comp:
+                want_fit = (float(comp["estimated_cost_usd"])
+                            <= round(budget - allocated_total, 2) + 0.005)
+                if bool(comp["fits_budget"]) != want_fit:
+                    verdict = "FAIL"
+                    reasons.append("proposed test fits_budget inconsistent with budget")
+                    loud.append(f"{cid}: test-fit budget flag mismatch")
+
+        # ---- creative provenance ----
+        ad_ids = {r["ad_id"] for r in ev._table("ads")}
+        if not isinstance(creative, list):
+            verdict = "FAIL"
+            reasons.append("creative_recommendations_json is not a list")
+            loud.append(f"{cid}: creative not a list")
+        for rec in creative if isinstance(creative, list) else []:
+            base = rec.get("ad_variant_id") if isinstance(rec, dict) else None
+            if base is not None and base not in ad_ids:
+                verdict = "FAIL"
+                reasons.append(f"creative base variant {base} is not an ad")
+                loud.append(f"{cid}: creative invalid base {base}")
+            source = rec.get("source_id") if isinstance(rec, dict) else None
+            if source is not None and source not in source_ids:
+                verdict = "FAIL"
+                reasons.append(f"creative source_id {source} does not exist")
+                loud.append(f"{cid}: creative invalid source {source}")
+
         # ---- evidence citations: exist + not post-cutoff ----
         ref_ids = []
         for ref in refs:

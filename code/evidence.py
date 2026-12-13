@@ -15,6 +15,8 @@ import re
 import sqlite3
 from collections import defaultdict
 
+from terms import is_refill
+
 DATASET = pathlib.Path(__file__).resolve().parent.parent / "dataset"
 
 TABLES = {
@@ -177,11 +179,15 @@ class Evidence:
         counts = [r["count"] for r in rows if r["count"] is not None]
         if not rows:
             status = "unavailable"
+        elif counts and len(counts) < len(rows):
+            # Mixed pending + confirmed deliveries: spend spans the whole slot while only
+            # part of the outcomes are confirmed, so a per-outcome value would be wrong.
+            status = "partial_window"
         elif counts:
             status = "confirmed"
         else:
             status = "pending"
-        outcomes = sum(counts) if counts else None
+        outcomes = sum(counts) if status == "confirmed" else None
 
         objective = req["objective"]
         value, unit = None, "USD"
@@ -303,15 +309,22 @@ class Evidence:
         }
 
     def arm_totals(self, comparison_id: str, req: dict) -> dict:
-        """Pooled spend/outcomes/secondary per arm; ``pooled`` flags multi-delivery arms."""
+        """Pooled spend/outcomes/secondary per arm; refills and post-cutoff rows are excluded."""
         by_id = {r["delivery_id"]: r for r in self._read("_deliveries", "delivery_report")}
         as_of = req["as_of"]
+        arms: dict[str, list[str]] = defaultdict(list)
+        for row in self._read("_ab", "ab_tests"):
+            if row["comparison_id"] != comparison_id or row["reported_on"] > as_of:
+                continue
+            if is_refill(row["assignment_method"]):
+                continue
+            arms[row["arm_id"]].append(row["delivery_id"])
         result = {}
-        for arm, ids in self.comparison(comparison_id)["arms"].items():
+        for arm, ids in sorted(arms.items()):
             deliveries = [by_id[i] for i in ids if i in by_id and by_id[i]["delivery_date"] <= as_of]
             spend, primary, secondary = self._facts(deliveries, req)
             result[arm] = {
-                "deliveries": ids,
+                "deliveries": sorted(ids),
                 "pooled": len(deliveries) > 1,
                 "spend_usd": spend,
                 "qualifying_outcomes": primary["outcomes"],

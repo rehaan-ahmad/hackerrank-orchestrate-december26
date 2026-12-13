@@ -1,8 +1,8 @@
 """Run the deterministic planner over the 500 scored requests.
 
-Writes output.csv (repo root), evaluation/evaluation.md (one verdict per scored case),
-evaluation/usage_report.md (deterministic agent: zero model calls), and
-evaluation/traces.jsonl (structured per-case evidence/decision trace).
+Writes output.csv (repo root), evaluation/usage_report.md (deterministic agent: zero model
+calls), and evaluation/traces.jsonl (structured per-case evidence/decision trace), then runs
+the evaluator, which owns evaluation/evaluation.md (one verdict per scored case).
 
 Usage: python3 code/run.py
 """
@@ -42,33 +42,8 @@ def write_outputs(rows, traces, ev):
 
     eval_dir = ROOT / "evaluation"
     eval_dir.mkdir(exist_ok=True)
-    by_case_errors: dict[str, list[str]] = {}
-    for e in errors:
-        by_case_errors.setdefault(e.split(":")[0], []).append(e)
-    lines = [
-        "# Evaluation — deterministic agent, 500 scored requests",
-        "",
-        "One verdict per scored case_id. Evidence = records retrieved at the as_of cutoff; "
-        "Reasoning = metrics/comparisons derived from those records; Decision = eligibility, "
-        "caps, budget, and secondary-limit compliance (validator: code/validate.py).",
-        "",
-    ]
-    trace_by_case = {t["case_id"]: t for t in traces}
-    for row in rows:
-        cid = row["case_id"]
-        trace = trace_by_case[cid]
-        case_errors = by_case_errors.get(cid, [])
-        verdict = "FAIL" if case_errors else "PASS"
-        refs = len(json.loads(row["evidence_refs_json"]))
-        allocs = json.loads(row["allocations_json"])
-        lines.append(
-            f"- `{cid}` ({trace['family']}): **{verdict}**. Evidence: {refs} cited records, "
-            f"{len(trace['evidence_retrieved']['pairs_evaluated'])} eligible pairs evaluated at "
-            f"cutoff. Decision: {len(allocs)} allocation(s), "
-            f"${row['unallocated_budget_usd']} unallocated. Rules: "
-            f"{', '.join(trace['rules_applied'])}."
-            + (f" Errors: {'; '.join(case_errors)}" if case_errors else ""))
-    (eval_dir / "evaluation.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # evaluation/evaluation.md is owned by evaluator.py (one PASS/REVIEW/FAIL verdict per case);
+    # run.py only writes the machine artifacts so the two schemas cannot overwrite each other.
 
     (eval_dir / "usage_report.md").write_text(
         "# Token Usage and Cost Analysis\n\n"
@@ -96,7 +71,9 @@ def main():
     print(f"validator errors: {len(errors)}")
     for e in errors[:20]:
         print(" ", e)
-    return 1 if errors else 0
+    from evaluator import evaluate  # local import keeps run.py usable standalone
+    n_fail, _n_review, _n_pass, _loud = evaluate()
+    return 1 if (errors or n_fail) else 0
 
 
 if __name__ == "__main__":

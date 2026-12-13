@@ -46,18 +46,17 @@ def main(argv=None):
             return 1
         print(f"\nPLANNER RUN WROTE output.csv: {len(rows)} rows, 0 validator errors")
 
-    if mode in ("all", "eval"):
+    if mode in ("all", "run", "eval"):
         n_fail, n_review, n_pass, loud = evaluate()
         print(f"\nEVALUATOR: {n_pass} pass / {n_review} review / {n_fail} fail across 500 cases")
         if loud:
             print("LOUD FAILURES:")
             for item in loud[:10]:
                 print("  ", item)
+        if n_fail or loud:
+            print(f"{n_fail} cases failed (see evaluation/evaluation.md)")
             return 1
-        if n_fail:
-            print(f"{n_fail} cases require review (see evaluation/evaluation.md)")
-            return 0
-        print("EVALUATOR: all 500 cases pass")
+        print("EVALUATOR: no substantive failures")
 
     return 0
 

@@ -6,6 +6,7 @@ Rules: code/SPEC.md and code/DECISIONS.md. Validation: code/validate.py.
 
 from __future__ import annotations
 
+import itertools
 import json
 import math
 import re
@@ -59,6 +60,11 @@ class Planner:
     def _limit_row(self, ad_id, scope_id, as_of):
         return self.ev.ad_limit(ad_id, scope_id, as_of)
 
+    def _clearance_ok(self, ad_id, scope_id, as_of):
+        """The visible placement clearance must not exclude this ad's served creative."""
+        limit = self._limit_row(ad_id, scope_id, as_of)
+        return terms.clearance_ok(limit["reason"] if limit else None, self.ev.ad(ad_id))
+
     def _segments_visible(self, delivery_ids, as_of):
         out = []
         for did in delivery_ids:
@@ -91,6 +97,8 @@ class Planner:
         budget = float(req["budget_usd"])
         candidates = []
         for (ad_id, scope_id), slot in pair_slots.items():
+            if not slot.get("clearance_ok", True):
+                continue
             if slot["primary"]["status"] != "confirmed":
                 continue
             if slot["secondary"]["status"] != "confirmed" or slot["secondary"]["meets_limit"] is not True:
@@ -133,6 +141,8 @@ class Planner:
         incentive = float(req["incentive_cost_usd"] or 0)
         out = []
         for (ad_id, scope_id), slot in sorted(pair_slots.items()):
+            if not slot.get("clearance_ok", True):
+                continue
             term_row = self.ev.reservation_terms(ad_id, scope_id, req["as_of"])
             if term_row:
                 price = float(term_row["price_usd"])
@@ -153,11 +163,33 @@ class Planner:
                         "projected": projected, "net": net, "slot": slot})
         return out
 
+    def _block_outcome_candidates(self, req, pair_slots):
+        """Indivisible full-block projection for max_confirmed_outcomes: floor(price/spend*outcomes)."""
+        out = []
+        for (ad_id, scope_id), slot in sorted(pair_slots.items()):
+            if not slot.get("clearance_ok", True):
+                continue
+            limit = self._limit_row(ad_id, scope_id, req["as_of"])
+            spend = slot["spend_usd"] or 0
+            outcomes = slot["qualifying_outcomes"]
+            if not limit or not spend or outcomes is None:
+                continue
+            price = float(limit["max_spend_usd"])
+            out.append({
+                "ad_id": ad_id, "scope_id": scope_id, "price_usd": price,
+                "projected": math.floor(price / spend * outcomes),
+                "secondary_ok": (slot["secondary"]["status"] == "confirmed"
+                                 and slot["secondary"]["meets_limit"] is True),
+            })
+        return out
+
     def _worst_case_candidate(self, req, pair_slots, wc):
         """The pending-audit pair: delivery whose secondary row carries the fixed denominator."""
         as_of = req["as_of"]
         secondary = self.ev._read("_secondary", "secondary_reports")
         for (ad_id, scope_id), slot in sorted(pair_slots.items()):
+            if not slot.get("clearance_ok", True):
+                continue
             for did in slot["deliveries"]:
                 for row in secondary:
                     if (row["delivery_id"] == did and row["metric"] == req["secondary_metric"]
@@ -172,6 +204,73 @@ class Planner:
                                 "worst_pct": worst, "tolerated": tolerable,
                                 "audit_report_id": row["report_id"], "slot": slot}
         return None
+
+    def _fixed_option_plan(self, req, spec):
+        """Enumerate non-overlapping fixed-option subsets under budget and secondary caps."""
+        budget = float(req["budget_usd"])
+        limit = float(req["secondary_limit_pct"])
+        operator = req["secondary_operator"].strip()
+        per_market = spec["per_market_limit_pct"]
+        city_scope = {}
+        for scope in self.ev.scopes(req["case_id"]):
+            if scope["eligible"] == 1:
+                city_scope[(scope["region"] or "").strip().lower()] = scope["scope_id"]
+
+        def scope_for(component):
+            return city_scope.get((component["city"] or "").strip().lower())
+
+        names = list(spec["options"])
+        best = None
+        for size in range(len(names) + 1):
+            for subset in itertools.combinations(names, size):
+                components = [c for name in subset for c in spec["options"][name]["components"]]
+                seen, usable = set(), True
+                for component in components:
+                    scope_id = scope_for(component)
+                    if not scope_id or not self._clearance_ok(component["ad_id"], scope_id, req["as_of"]):
+                        usable = False
+                        break
+                    key = (component["ad_id"], scope_id)
+                    if key in seen:  # bundle overlaps the standalone buys
+                        usable = False
+                        break
+                    seen.add(key)
+                if not usable:
+                    continue
+                spend = round(sum(c["spend_usd"] for c in components), 2)
+                if spend > budget + 1e-9:
+                    continue
+                installs = sum(c.get("installs") or 0 for c in components)
+                uninstalls = sum(c.get("uninstalls") or 0 for c in components)
+                if installs:
+                    rate = uninstalls / installs * 100
+                    if operator == "<=" and rate > limit + 1e-9:
+                        continue
+                    if operator == ">=" and rate < limit - 1e-9:
+                        continue
+                if per_market is not None and any(
+                        (c.get("installs") or 0)
+                        and (c["uninstalls"] / c["installs"] * 100) > per_market + 1e-9
+                        for c in components):
+                    continue
+                score = (sum(c["orders"] for c in components), -spend)
+                if best is None or score > best[0]:
+                    best = (score, components)
+
+        allocations, forecasts = [], {}
+        if best:
+            for component in sorted(best[1], key=lambda c: (scope_for(c), c["ad_id"])):
+                scope_id = scope_for(component)
+                allocations.append({"ad_variant_id": component["ad_id"],
+                                    "scope": {"scope_id": scope_id},
+                                    "allocation_usd": _num(component["spend_usd"])})
+                forecasts[(component["ad_id"], scope_id)] = {
+                    "projected_orders": component["orders"],
+                    "projected_installs": component.get("installs"),
+                    "projected_uninstalls": component.get("uninstalls"),
+                    "status": "projected"}
+        unallocated = round(budget - sum(float(a["allocation_usd"]) for a in allocations), 2)
+        return allocations, unallocated, forecasts
 
     # ------------------------------------------------------------ comparisons
 
@@ -200,7 +299,8 @@ class Planner:
             and by_delivery[r["delivery_id"]]["delivery_date"] <= as_of})
         out = []
         for comp_id in comp_ids:
-            rows = [r for r in ab_rows if r["comparison_id"] == comp_id]
+            rows = [r for r in ab_rows
+                    if r["comparison_id"] == comp_id and r["reported_on"] <= as_of]
             arms: dict[str, list[str]] = {}
             refill_ids: list[str] = []
             for r in rows:
@@ -218,9 +318,9 @@ class Planner:
                            f"{'meets' if s['secondary_meets'] else 'misses'} the "
                            f"{req['secondary_operator']} {req['secondary_limit_pct']}% limit")
                 elif s["secondary_status"] == "pending":
-                    sec = "secondary pending"
+                    sec = "pending"
                 else:
-                    sec = "secondary unavailable"
+                    sec = "unavailable"
                 prim = (f"${_money(s['primary_value'])}"
                         if s["primary_value"] is not None else s["primary_status"])
                 findings.append(
@@ -278,26 +378,26 @@ class Planner:
         if not trigger:
             return None
 
-        # Varied element: prefer a completed test's change on this case, else keyword from text.
-        varied = None
-        if terms.draft_question(question):
-            varied = terms.draft_question(question)
-        elif analyzed:
-            varied = analyzed[0]["varied"][0]
-        else:
-            for label, pat in (("opening scene", r"opening"), ("caption wording", r"caption|headline|line of copy"),
+        # Varied element: this case's own drafted change, else a keyword from this question.
+        # A completed test's changed element is never copied here: its confounds are not the
+        # proposed single edit (review Finding 6).
+        varied = terms.draft_question(question)
+        if not varied:
+            for label, pat in (("opening scene", r"opening"),
+                               ("caption wording", r"caption|headline|line of copy"),
                                ("call to action", r"\bcta\b|call to action"),
-                               ("image", r"\bimage\b|still"), ("offer wording", r"offer")):
+                               ("image", r"\bimage\b|still"),
+                               ("cup count", r"\bcups?\b|framing"),
+                               ("offer wording", r"offer")):
                 if re.search(pat, question, re.I):
                     varied = label
                     break
-        if cohort_ad and terms.draft_question(question):
-            varied = terms.draft_question(question)
         varied = varied or "creative element under test"
 
-        held_fixed = terms.keep_fixed_list(question) or analyzed[0]["held_fixed"] \
-            if analyzed else terms.keep_fixed_list(question) or \
+        held_fixed = terms.keep_fixed_list(question) or \
             ["audience", "placement", "offer", "copy", "call to action"]
+        # The varied element cannot also be held fixed (a request may ask to keep the CTA).
+        held_fixed = [h for h in held_fixed if h.lower() != varied.lower()]
         objective = req["objective"]
         if objective == "cost_per_outcome":
             win = "lowers cost per qualifying outcome"
@@ -334,10 +434,16 @@ class Planner:
             if deadline is not None:
                 comp["fits_deadline"] = bool(chosen["result_date"] <= deadline)
                 comp["result_date"] = chosen["result_date"].isoformat()
-                if not feasible_slots:
+            if not feasible_slots:
+                # Distinguish a deadline miss from a budget miss.
+                if deadline is not None and any(s["result_date"] > deadline for s in slots):
                     comp["decision_rule"] += (
-                        f" No signed slot is feasible by {deadline.isoformat()}: the inventory "
-                        f"or timing in the signed clearance must change first.")
+                        f" No signed slot produces a result by {deadline.isoformat()}: the "
+                        f"inventory or timing in the signed clearance must change first.")
+                elif available + 1e-9 < min(s["estimated_cost_usd"] for s in slots):
+                    comp["decision_rule"] += (
+                        f" The signed slots cost more than the ${_money(available)} left after "
+                        f"rollout, so the test cannot be booked on this budget.")
             return comp
 
         price = terms.test_price(question)
@@ -385,7 +491,8 @@ class Planner:
                          "proposed_change": f"Run a follow-up test of the draft: {draft}"}]
 
         # Brief review: reconcile served cut with the brief, test the completed change next.
-        if family == "brief_review" and best_pair:
+        # Requires an actual completed test; a bare "lead brief" mention is not a creative review.
+        if family == "brief_review" and best_pair and analyzed:
             varied = analyzed[0]["varied"][0] if analyzed else "the served creative cut"
             seg = self._best_segment(*best_pair, as_of)
             rec = {"ad_variant_id": best_pair[0], "element": "served creative cut",
@@ -399,7 +506,8 @@ class Planner:
 
         # Timestamp-led opening recommendation (engagement suggests; outcomes decide funding).
         if re.search(r"cite the specific timestamp|what can go live today|test with a timestamp|"
-                     r"opening-shot|single opening-shot test", question, re.I) and best_pair:
+                     r"opening-shot|single opening-shot test|opening edit|give its timestamp",
+                     question, re.I) and best_pair:
             seg = self._best_segment(*best_pair, as_of)
             if seg:
                 element = "video opening" if seg["segment_start_ms"] == 0 else "video segment"
@@ -418,6 +526,14 @@ class Planner:
             return [{"ad_variant_id": best_pair[0], "element": "copy language",
                      "proposed_change": (f"Keep the next test inside the approved language and "
                                          f"vary only: {varied}")}]
+
+        # Explicit sentence-level copy test on the funded creative.
+        if best_pair and re.search(r"testable sentence|delivery-message test|second sentence|"
+                                   r"verification instruction|sentence about", question, re.I):
+            return [{"ad_variant_id": best_pair[0], "element": "copy",
+                     "proposed_change": ("Test one sentence-level copy change on the current "
+                                         "creative, holding the audience, placement, offer, image, "
+                                         "and CTA fixed.")}]
         return []
 
     # ------------------------------------------------------------ main entry
@@ -437,13 +553,33 @@ class Planner:
                 continue
             slot = ev.slot(ad_id, scope_id, req)
             if slot["deliveries"]:
+                slot["clearance_ok"] = self._clearance_ok(ad_id, scope_id, as_of)
                 pair_slots[(ad_id, scope_id)] = slot
         report_refs = self._report_refs(req, pair_slots)
 
         rules = [f"family:{family}"]
         forecasts: dict[tuple, dict] = {}
         wc_info = None
-        if family == "reservation_math":
+        if family == "reservation_math" and req["objective"] == "max_confirmed_outcomes":
+            rules.append("reservation:max-outcomes-full-block-projection")
+            cands = self._block_outcome_candidates(req, pair_slots)
+            for c in cands:
+                forecasts[(c["ad_id"], c["scope_id"])] = {
+                    "reservation_price_usd": _num(c["price_usd"]),
+                    "projected_outcomes": c["projected"],
+                    "status": "projected"}
+            usable = [c for c in cands
+                      if c["secondary_ok"] and c["price_usd"] <= budget + 1e-9]
+            allocations = []
+            if usable:
+                winner = min(usable, key=lambda c: (-c["projected"], c["ad_id"], c["scope_id"]))
+                allocations = [{"ad_variant_id": winner["ad_id"],
+                                "scope": {"scope_id": winner["scope_id"]},
+                                "allocation_usd": _num(winner["price_usd"])}]
+                rules.append(f"reservation:winner={winner['ad_id']} "
+                             f"projected={winner['projected']}")
+            unallocated = round(budget - sum(float(a["allocation_usd"]) for a in allocations), 2)
+        elif family == "reservation_math":
             rules.append("reservation:project-floor-at-most-one-positive-net")
             cands = self._reservation_candidates(req, pair_slots)
             for c in cands:
@@ -467,6 +603,10 @@ class Planner:
                                 "allocation_usd": _num(winner["price_usd"])}]
                 rules.append(f"reservation:winner={winner['ad_id']} net=${_money(winner['net'])}")
             unallocated = round(budget - sum(float(a["allocation_usd"]) for a in allocations), 2)
+        elif family == "fixed_booking_options":
+            rules.append("fixed-options:enumerate-nonoverlapping-subsets")
+            spec = terms.fixed_booking_options(req["question"])
+            allocations, unallocated, forecasts = self._fixed_option_plan(req, spec)
         elif family == "worst_case_cohort":
             rules.append("worst-case:unresolved-cohort")
             wc = terms.worst_case(req["question"])
@@ -520,7 +660,7 @@ class Planner:
 
         case_scope_ids = {s["scope_id"] for s in scopes}
         analyzed = self._analyzed_comparisons(req, case_scope_ids) \
-            if family not in ("reservation_math", "worst_case_cohort") else []
+            if family not in ("reservation_math", "fixed_booking_options") else []
         proposed = self._proposed_comparison(req, family, pair_slots, allocations, analyzed)
         comparisons = []
         for c in analyzed:
@@ -547,6 +687,14 @@ class Planner:
             add(scope["scope_id"],
                 f"Eligible {scope['country']}/{scope['region']} scope; "
                 f"{'no scope cap (NULL)' if cap is None else f'scope cap ${_money(cap)}'}")
+        if family == "benchmark_peer":
+            for did in re.findall(r"delivery_\d+", req["question"]):
+                peer = next((d for d in ev._read("_deliveries", "delivery_report")
+                             if d["delivery_id"] == did), None)
+                if peer:
+                    add(did, f"peer benchmark extract: {peer['ad_id']} in {peer['scope_id']} "
+                             f"ran {peer['delivery_date']}; compare goal, audience, and window "
+                             f"before treating its rate as a fair benchmark")
         funded_pairs = {(a["ad_variant_id"], a["scope"]["scope_id"]) for a in allocations}
         for (ad_id, scope_id), slot in sorted(pair_slots.items()):
             o_rows, s_rows = report_refs[(ad_id, scope_id)]
@@ -655,9 +803,15 @@ class Planner:
             if n:
                 parts.append(f"Only pairs with at least {n} confirmed outcomes were funded.")
         if family == "reservation_math" and forecasts:
-            best = max(forecasts.values(), key=lambda f: f["projected_net_value_usd"])
-            parts.append(f"Full-block projection: best net ${ _money(best['projected_net_value_usd'])} "
-                         f"on {best['projected_outcomes']} projected outcomes.")
+            if any("projected_net_value_usd" in f for f in forecasts.values()):
+                best = max(forecasts.values(), key=lambda f: f["projected_net_value_usd"])
+                parts.append(f"Full-block projection: best net "
+                             f"${_money(best['projected_net_value_usd'])} on "
+                             f"{best['projected_outcomes']} projected outcomes.")
+            else:
+                best = max(forecasts.values(), key=lambda f: f["projected_outcomes"])
+                parts.append(f"Full-block projection: best block yields "
+                             f"{best['projected_outcomes']} confirmed outcomes at the signed price.")
         if wc_info:
             parts.append(f"Worst-case misrouting is {wc_info['worst_pct']}% (best "
                          f"{wc_info['best_pct']}%) against the "
