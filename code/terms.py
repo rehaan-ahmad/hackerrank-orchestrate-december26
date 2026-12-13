@@ -91,7 +91,10 @@ def test_price(question: str) -> dict | None:
     m = re.search(r"\$([\d.]+) of media for each arm", question, re.I)
     if m:
         return {"per_arm_usd": float(m.group(1)), "setup_usd": 0.0}
-    m = re.search(r"\$([\d.]+)(?: of media)? per arm", question, re.I)
+    m = re.search(r"\$([\d.]+)[- ]per[- ]arm", question, re.I)
+    if m:
+        return {"per_arm_usd": float(m.group(1)), "setup_usd": 0.0}
+    m = re.search(r"\$([\d.]+)(?:[- ]of media)?[- ]per arm", question, re.I)
     if m:
         return {"per_arm_usd": float(m.group(1)), "setup_usd": 0.0}
     return None

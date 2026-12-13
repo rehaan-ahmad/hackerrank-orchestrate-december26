@@ -26,6 +26,13 @@ def _money(value: float) -> str:
 class Planner:
     def __init__(self, ev):
         self.ev = ev
+        self._by_delivery = {d["delivery_id"]: d for d in ev._read("_deliveries", "delivery_report")}
+        self._limit_reasons: dict[tuple, list[str]] = {}
+        for row in ev._read("_limits", "ad_limits"):
+            self._limit_reasons.setdefault((row["ad_id"], row["scope_id"]), []).append(row["reason"] or "")
+
+    def _pair_reasons(self, pair_slots):
+        return [reason for pair in pair_slots for reason in self._limit_reasons.get(pair, [])]
 
     # ------------------------------------------------------------ evidence helpers
 
@@ -169,7 +176,7 @@ class Planner:
     # ------------------------------------------------------------ comparisons
 
     def _arm_summary(self, req, deliveries):
-        by_id = {d["delivery_id"]: d for d in self.ev._read("_deliveries", "delivery_report")}
+        by_id = self._by_delivery
         visible = [by_id[d] for d in deliveries if d in by_id
                    and by_id[d]["delivery_date"] <= req["as_of"]]
         spend, primary, secondary = self.ev._facts(visible, req)
@@ -183,7 +190,7 @@ class Planner:
 
     def _analyzed_comparisons(self, req, case_scope_ids):
         as_of = req["as_of"]
-        by_delivery = {d["delivery_id"]: d for d in self.ev._read("_deliveries", "delivery_report")}
+        by_delivery = self._by_delivery
         ab_rows = self.ev._read("_ab", "ab_tests")
         comp_ids = sorted({
             r["comparison_id"] for r in ab_rows
@@ -226,7 +233,7 @@ class Planner:
                             f"arm totals.")
             treatment = next((r for r in rows if r["arm_id"] == sorted(arms)[-1]
                               and not terms.is_refill(r["assignment_method"])), rows[0])
-            varied_text = re.sub(r"\s+", " ", treatment["changed_element"]).strip()
+            varied_text = rows[0]["changed_element"].strip()
             held_raw = re.sub(r"\s+", " ", rows[0]["held_fixed"]).strip()
             held = [p.strip(" .") for p in held_raw.split(",") if p.strip()]
             held = [re.sub(r"^Design controls and observed settings:\s*", "", h) for h in held]
@@ -250,17 +257,18 @@ class Planner:
             or re.search(r"propose one follow-up a/b test|design a comparison|"
                          r"assess a separate test slot|recommend a comparison|"
                          r"recommend a test that could|propose a clean|give a clean comparison|"
-                         r"price the test|run a .*test|a/b design|test slot|both arms can (?:report|settle)",
+                         r"price the test|run a .*test|a/b design|test slot|both arms can (?:report|settle)|"
+                         r"propos\w*[^.]{0,90}\btest\b|recommend[^.]{0,90}\btest\b|"
+                         r"controlled test|testable sentence|for a future test|specify a follow-up|"
+                         r"sketch the[^.]{0,60}\btest\b|draft a[^.]{0,40}\btest\b",
                          question, re.I)
             or (family in ("ab_review", "reconciliation")
                 and any(c["_refill_ids"] for c in analyzed)))
         # Signed slots in the clearances always warrant a priced proposed test.
-        reasons_pre = []
-        for (ad_id, scope_id) in pair_slots:
-            for row in self.ev._read("_limits", "ad_limits"):
-                if row["ad_id"] == ad_id and row["scope_id"] == scope_id:
-                    reasons_pre.append(row["reason"] or "")
+        reasons_pre = self._pair_reasons(pair_slots)
         if terms.signed_slots(reasons_pre, req["as_of"]):
+            trigger = True
+        if terms.test_price(question):
             trigger = True
         # Cohort-zero gate: propose only when the named ad's settled outcomes are zero.
         cohort_ad = terms.cohort_zero_ad(question)
@@ -307,11 +315,7 @@ class Planner:
                 "decision_rule": decision_rule}
 
         # Signed test slots from ad-limit clearances (explicit start/recipients/review days).
-        reasons = []
-        for (ad_id, scope_id) in pair_slots:
-            for row in self.ev._read("_limits", "ad_limits"):
-                if row["ad_id"] == ad_id and row["scope_id"] == scope_id:
-                    reasons.append(row["reason"] or "")
+        reasons = reasons_pre
         slots = terms.signed_slots(reasons, req["as_of"])
         deadline = terms.stated_result_deadline(question, req["as_of"])
         if slots:
@@ -394,7 +398,8 @@ class Planner:
             return [rec]
 
         # Timestamp-led opening recommendation (engagement suggests; outcomes decide funding).
-        if re.search(r"cite the specific timestamp|what can go live today", question, re.I) and best_pair:
+        if re.search(r"cite the specific timestamp|what can go live today|test with a timestamp|"
+                     r"opening-shot|single opening-shot test", question, re.I) and best_pair:
             seg = self._best_segment(*best_pair, as_of)
             if seg:
                 element = "video opening" if seg["segment_start_ms"] == 0 else "video segment"

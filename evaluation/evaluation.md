@@ -1,504 +1,508 @@
 # Evaluation — deterministic agent, 500 scored requests
 
-One verdict per scored case_id. Evidence = records retrieved at the as_of cutoff; Reasoning = metrics/comparisons derived from those records; Decision = eligibility, caps, budget, and secondary-limit compliance (validator: code/validate.py).
+Verdicts: 489 PASS / 11 REVIEW / 0 FAIL (loud failures block submission).
 
-- `case_36` (reservation_math): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_09 net=$447.
-- `case_37` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $30 unallocated. Rules: family:creative_selection.
-- `case_38` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_41` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_43` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>9 confirmed outcomes.
-- `case_44` (reservation_math): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_50 net=$579.
-- `case_46` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_47` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_48` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_49` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_50` (generic_fund): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $51 unallocated. Rules: family:generic_fund.
-- `case_52` (reconciliation): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_54` (reservation_math): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $160 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net.
-- `case_55` (creative_revision): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $60 unallocated. Rules: family:creative_revision.
-- `case_57` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_58` (ab_review): **PASS**. Evidence: 10 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_59` (reservation_math): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_101 net=$46.65.
-- `case_60` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_61` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_62` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $63 unallocated. Rules: family:generic_fund.
-- `case_63` (reservation_math): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $145 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net.
-- `case_64` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_65` (reconciliation): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_67` (reconciliation): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_68` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_70` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>8 confirmed outcomes.
-- `case_71` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_72` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_73` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_74` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_75` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_76` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_77` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_78` (rollout_plus_test): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_80` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_81` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>10 confirmed outcomes.
-- `case_82` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $15 unallocated. Rules: family:shared_cap_split, shared-cap:$110 effective 2026-10-05.
-- `case_83` (creative_revision): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $78 unallocated. Rules: family:creative_revision.
-- `case_85` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_86` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_87` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $65 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_88` (generic_fund): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $17 unallocated. Rules: family:generic_fund.
-- `case_89` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_90` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_91` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $27 unallocated. Rules: family:rollout_plus_test.
-- `case_93` (rollout_plus_test): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_94` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_99` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_100` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split.
-- `case_101` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_102` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_103` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_106` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_107` (ab_review): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_109` (creative_revision): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $68 unallocated. Rules: family:creative_revision.
-- `case_111` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_112` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_113` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $65 unallocated. Rules: family:rollout_plus_test.
-- `case_114` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>10 confirmed outcomes.
-- `case_115` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_116` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_117` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_118` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $78 unallocated. Rules: family:threshold_commit, threshold:>8 confirmed outcomes.
-- `case_119` (creative_revision): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $65 unallocated. Rules: family:creative_revision.
-- `case_121` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $62 unallocated. Rules: family:rollout_plus_test.
-- `case_122` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $37 unallocated. Rules: family:rollout_plus_test.
-- `case_123` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_124` (creative_revision): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $73 unallocated. Rules: family:creative_revision.
-- `case_126` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_127` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_128` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_129` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $70 unallocated. Rules: family:threshold_commit, threshold:>9 confirmed outcomes.
-- `case_131` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_132` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_133` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_134` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_135` (reconciliation): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_138` (generic_fund): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $46 unallocated. Rules: family:generic_fund.
-- `case_139` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $80 unallocated. Rules: family:threshold_commit, threshold:>9 confirmed outcomes.
-- `case_140` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_141` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_142` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_143` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split, shared-cap:$145 effective 2026-02-03.
-- `case_145` (reservation_math): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_92 net=$343.
-- `case_147` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_148` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $60 unallocated. Rules: family:generic_fund.
-- `case_149` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>8 confirmed outcomes.
-- `case_150` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $28 unallocated. Rules: family:creative_selection.
-- `case_151` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_152` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_153` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $43 unallocated. Rules: family:rollout_plus_test.
-- `case_155` (reconciliation): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_156` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $28 unallocated. Rules: family:creative_selection.
-- `case_157` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_158` (reservation_math): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_123 net=$593.
-- `case_160` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_161` (creative_revision): **PASS**. Evidence: 10 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_revision.
-- `case_162` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_164` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_165` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split, shared-cap:$125 effective 2026-10-05.
-- `case_166` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_168` (creative_revision): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $73 unallocated. Rules: family:creative_revision.
-- `case_169` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_170` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_171` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_172` (creative_revision): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $78 unallocated. Rules: family:creative_revision.
-- `case_173` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_175` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_176` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_177` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_178` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_179` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_180` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_182` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $63 unallocated. Rules: family:rollout_plus_test.
-- `case_183` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_184` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_188` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_189` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_190` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_191` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $75 unallocated. Rules: family:generic_fund.
-- `case_192` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_193` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_195` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $10 unallocated. Rules: family:shared_cap_split.
-- `case_196` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_197` (reservation_math): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $155 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net.
-- `case_198` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_199` (reconciliation): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_200` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_201` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $45 unallocated. Rules: family:creative_selection.
-- `case_202` (reconciliation): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_205` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split.
-- `case_207` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $15 unallocated. Rules: family:shared_cap_split, shared-cap:$105 effective 2026-08-24.
-- `case_208` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_209` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_210` (creative_revision): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $63 unallocated. Rules: family:creative_revision.
-- `case_211` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_212` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $43 unallocated. Rules: family:creative_selection.
-- `case_213` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_214` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_215` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_216` (brief_review): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:brief_review.
-- `case_217` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_218` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_219` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_221` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $15 unallocated. Rules: family:shared_cap_split, shared-cap:$115 effective 2026-11-10.
-- `case_222` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_224` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $10 unallocated. Rules: family:shared_cap_split.
-- `case_225` (threshold_commit): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $75 unallocated. Rules: family:threshold_commit, threshold:>8 confirmed outcomes.
-- `case_226` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_227` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $78 unallocated. Rules: family:threshold_commit, threshold:>10 confirmed outcomes.
-- `case_228` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_229` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_231` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_232` (creative_revision): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $68 unallocated. Rules: family:creative_revision.
-- `case_233` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $44 unallocated. Rules: family:rollout_plus_test.
-- `case_234` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_235` (creative_revision): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $65 unallocated. Rules: family:creative_revision.
-- `case_236` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_237` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_238` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>9 confirmed outcomes.
-- `case_240` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_241` (rollout_plus_test): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_242` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_243` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_244` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_245` (reservation_math): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_33 net=$45.
-- `case_246` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_247` (reservation_math): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $120 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net.
-- `case_249` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_250` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_251` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_253` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_254` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $80 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_255` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_256` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $25 unallocated. Rules: family:creative_selection.
-- `case_257` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_258` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $35 unallocated. Rules: family:creative_selection.
-- `case_260` (creative_revision): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $60 unallocated. Rules: family:creative_revision.
-- `case_261` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $25 unallocated. Rules: family:creative_selection.
-- `case_263` (creative_revision): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $68 unallocated. Rules: family:creative_revision.
-- `case_264` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split, shared-cap:$140 effective 2026-02-17.
-- `case_265` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $40 unallocated. Rules: family:creative_selection.
-- `case_266` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $30 unallocated. Rules: family:creative_selection.
-- `case_267` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_268` (brief_review): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:brief_review.
-- `case_270` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_272` (reconciliation): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_273` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_274` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_275` (brief_review): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $25 unallocated. Rules: family:brief_review.
-- `case_276` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_277` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_281` (creative_revision): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $63 unallocated. Rules: family:creative_revision.
-- `case_282` (reservation_math): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_34 net=$68.75.
-- `case_283` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_285` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_287` (benchmark_peer): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_288` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_289` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_290` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $80 unallocated. Rules: family:generic_fund.
-- `case_291` (reservation_math): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_128 net=$88.4.
-- `case_293` (generic_fund): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_294` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_295` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_296` (reservation_math): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_124 net=$520.
-- `case_297` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_298` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $75 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_299` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_300` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_302` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_303` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_304` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_305` (rollout_plus_test): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_306` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_307` (reservation_math): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $160 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net.
-- `case_308` (reservation_math): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $120 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net.
-- `case_309` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_311` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $60 unallocated. Rules: family:threshold_commit, threshold:>8 confirmed outcomes.
-- `case_312` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_313` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split.
-- `case_314` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_315` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>9 confirmed outcomes.
-- `case_316` (generic_fund): **PASS**. Evidence: 11 cited records, 3 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_317` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_318` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_319` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split.
-- `case_320` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $10 unallocated. Rules: family:shared_cap_split.
-- `case_322` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_323` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_325` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_326` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_327` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $60 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_328` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split.
-- `case_329` (reconciliation): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_330` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $33 unallocated. Rules: family:creative_selection.
-- `case_331` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_332` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $15 unallocated. Rules: family:shared_cap_split, shared-cap:$105 effective 2026-08-18.
-- `case_333` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $15 unallocated. Rules: family:shared_cap_split, shared-cap:$135 effective 2026-05-18.
-- `case_334` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $33 unallocated. Rules: family:creative_selection.
-- `case_335` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $75 unallocated. Rules: family:generic_fund.
-- `case_336` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_337` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_339` (reconciliation): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_340` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_342` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_343` (reservation_math): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_82 net=$89.4.
-- `case_346` (reservation_math): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_93 net=$396.85.
-- `case_347` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_348` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_349` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_350` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_351` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_352` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $71 unallocated. Rules: family:rollout_plus_test.
-- `case_353` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $35 unallocated. Rules: family:creative_selection.
-- `case_354` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_355` (generic_fund): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_358` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_359` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_360` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_361` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_362` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_364` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_365` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_366` (creative_revision): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $73 unallocated. Rules: family:creative_revision.
-- `case_367` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $65 unallocated. Rules: family:generic_fund.
-- `case_370` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $80 unallocated. Rules: family:generic_fund.
-- `case_371` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_372` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_374` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $37 unallocated. Rules: family:rollout_plus_test.
-- `case_375` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $15 unallocated. Rules: family:shared_cap_split, shared-cap:$130 effective 2026-02-03.
-- `case_376` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_377` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_378` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_379` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_380` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_382` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_383` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split, shared-cap:$120 effective 2026-11-16.
-- `case_384` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_385` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $65 unallocated. Rules: family:generic_fund.
-- `case_386` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split, shared-cap:$140 effective 2026-10-20.
-- `case_387` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_388` (rollout_plus_test): **PASS**. Evidence: 10 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_389` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_390` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $75 unallocated. Rules: family:threshold_commit, threshold:>9 confirmed outcomes.
-- `case_391` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_392` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $15 unallocated. Rules: family:shared_cap_split, shared-cap:$125 effective 2026-02-17.
-- `case_393` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_394` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_395` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_396` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $25 unallocated. Rules: family:creative_selection.
-- `case_397` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_398` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_399` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_400` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_401` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split, shared-cap:$120 effective 2026-08-18.
-- `case_402` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $10 unallocated. Rules: family:shared_cap_split.
-- `case_404` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split.
-- `case_406` (creative_revision): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $73 unallocated. Rules: family:creative_revision.
-- `case_407` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_408` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_409` (rollout_plus_test): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_411` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_412` (generic_fund): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_413` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_414` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $41 unallocated. Rules: family:rollout_plus_test.
-- `case_415` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_416` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $15 unallocated. Rules: family:shared_cap_split, shared-cap:$125 effective 2026-10-20.
-- `case_417` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_418` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>8 confirmed outcomes.
-- `case_419` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $25 unallocated. Rules: family:creative_selection.
-- `case_421` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>9 confirmed outcomes.
-- `case_422` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>9 confirmed outcomes.
-- `case_423` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $70 unallocated. Rules: family:generic_fund.
-- `case_424` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_425` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_426` (generic_fund): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $46 unallocated. Rules: family:generic_fund.
-- `case_427` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_429` (generic_fund): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $140 unallocated. Rules: family:generic_fund.
-- `case_430` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $38 unallocated. Rules: family:creative_selection.
-- `case_431` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_432` (creative_revision): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $68 unallocated. Rules: family:creative_revision.
-- `case_433` (generic_fund): **PASS**. Evidence: 6 cited records, 1 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $30 unallocated. Rules: family:generic_fund.
-- `case_434` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_435` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_436` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $73 unallocated. Rules: family:generic_fund.
-- `case_437` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_438` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_440` (reservation_math): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $145 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net.
-- `case_441` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $25 unallocated. Rules: family:creative_selection.
-- `case_442` (generic_fund): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_443` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_444` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $25 unallocated. Rules: family:creative_selection.
-- `case_446` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $54 unallocated. Rules: family:rollout_plus_test.
-- `case_447` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_448` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_449` (creative_revision): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_revision.
-- `case_450` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_451` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_452` (placement_review): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_453` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_454` (rollout_plus_test): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_455` (rollout_plus_test): **PASS**. Evidence: 10 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_456` (brief_review): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:brief_review.
-- `case_457` (reconciliation): **PASS**. Evidence: 12 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_458` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_459` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $30 unallocated. Rules: family:generic_fund.
-- `case_460` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_461` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_462` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $63 unallocated. Rules: family:generic_fund.
-- `case_463` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $28 unallocated. Rules: family:creative_selection.
-- `case_464` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_465` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $10 unallocated. Rules: family:shared_cap_split.
-- `case_466` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_467` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_468` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_469` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_470` (reservation_math): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $135 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net.
-- `case_471` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_472` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $28 unallocated. Rules: family:creative_selection.
-- `case_473` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $78 unallocated. Rules: family:generic_fund.
-- `case_474` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_477` (reservation_math): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $130 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net.
-- `case_479` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_480` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_481` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_482` (creative_revision): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $68 unallocated. Rules: family:creative_revision.
-- `case_483` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_484` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_485` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_486` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_487` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $60 unallocated. Rules: family:threshold_commit, threshold:>9 confirmed outcomes.
-- `case_488` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_490` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $41 unallocated. Rules: family:rollout_plus_test.
-- `case_491` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_492` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $78 unallocated. Rules: family:generic_fund.
-- `case_494` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_495` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split, shared-cap:$120 effective 2026-08-24.
-- `case_497` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_498` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $73 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_499` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_500` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split, shared-cap:$130 effective 2026-11-10.
-- `case_501` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_502` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_503` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_505` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $40 unallocated. Rules: family:creative_selection.
-- `case_507` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_510` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_512` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $28 unallocated. Rules: family:creative_selection.
-- `case_513` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_514` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $63 unallocated. Rules: family:generic_fund.
-- `case_515` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split, shared-cap:$150 effective 2026-05-18.
-- `case_516` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_517` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_518` (reservation_math): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_127 net=$70.95.
-- `case_519` (generic_fund): **PASS**. Evidence: 11 cited records, 3 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_520` (reservation_math): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $130 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net.
-- `case_521` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_522` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $63 unallocated. Rules: family:threshold_commit, threshold:>8 confirmed outcomes.
-- `case_523` (shared_cap_split): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $15 unallocated. Rules: family:shared_cap_split, shared-cap:$105 effective 2026-11-16.
-- `case_525` (creative_revision): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $70 unallocated. Rules: family:creative_revision.
-- `case_526` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $30 unallocated. Rules: family:creative_selection.
-- `case_528` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_529` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $28 unallocated. Rules: family:creative_selection.
-- `case_531` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_532` (reservation_math): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_11 net=$350.
-- `case_533` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $10 unallocated. Rules: family:shared_cap_split.
-- `case_534` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_535` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>10 confirmed outcomes.
-- `case_536` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_537` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $30 unallocated. Rules: family:creative_selection.
-- `case_538` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_539` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_541` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_542` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_543` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_544` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_545` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $65 unallocated. Rules: family:threshold_commit, threshold:>9 confirmed outcomes.
-- `case_546` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $38 unallocated. Rules: family:creative_selection.
-- `case_547` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_548` (reconciliation): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_550` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_551` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_552` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $35 unallocated. Rules: family:creative_selection.
-- `case_553` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_554` (reconciliation): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_555` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $70 unallocated. Rules: family:threshold_commit, threshold:>10 confirmed outcomes.
-- `case_556` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $38 unallocated. Rules: family:creative_selection.
-- `case_557` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $63 unallocated. Rules: family:generic_fund.
-- `case_559` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $63 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_561` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_562` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_565` (ab_review): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_567` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_568` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>10 confirmed outcomes.
-- `case_569` (reservation_math): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_51 net=$575.
-- `case_570` (brief_review): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:brief_review.
-- `case_571` (creative_revision): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $68 unallocated. Rules: family:creative_revision.
-- `case_572` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_573` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_574` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_575` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $40 unallocated. Rules: family:creative_selection.
-- `case_576` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $68 unallocated. Rules: family:generic_fund.
-- `case_577` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_578` (creative_revision): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $70 unallocated. Rules: family:creative_revision.
-- `case_579` (rollout_plus_test): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_580` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_581` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_582` (benchmark_peer): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_584` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $45 unallocated. Rules: family:creative_selection.
-- `case_585` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $40 unallocated. Rules: family:creative_selection.
-- `case_586` (reservation_math): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $155 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net.
-- `case_587` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_588` (rollout_plus_test): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_589` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_590` (creative_selection): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_591` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $43 unallocated. Rules: family:creative_selection.
-- `case_592` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $57 unallocated. Rules: family:rollout_plus_test.
-- `case_593` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_595` (placement_review): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_596` (ab_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:ab_review.
-- `case_597` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $63 unallocated. Rules: family:threshold_commit, threshold:>10 confirmed outcomes.
-- `case_598` (rollout_plus_test): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $65 unallocated. Rules: family:rollout_plus_test.
-- `case_599` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_600` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $10 unallocated. Rules: family:shared_cap_split.
-- `case_601` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_602` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_603` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_604` (reconciliation): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reconciliation.
-- `case_605` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $38 unallocated. Rules: family:creative_selection.
-- `case_606` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_607` (benchmark_peer): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:benchmark_peer.
-- `case_608` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_609` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $65 unallocated. Rules: family:threshold_commit, threshold:>10 confirmed outcomes.
-- `case_610` (placement_review): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:placement_review.
-- `case_611` (generic_fund): **PASS**. Evidence: 12 cited records, 4 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_612` (rollout_plus_test): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:rollout_plus_test.
-- `case_613` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_614` (generic_fund): **PASS**. Evidence: 10 cited records, 2 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_617` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_618` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split.
-- `case_619` (threshold_commit): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $80 unallocated. Rules: family:threshold_commit, threshold:>10 confirmed outcomes.
-- `case_620` (creative_selection): **PASS**. Evidence: 12 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $35 unallocated. Rules: family:creative_selection.
-- `case_621` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>11 confirmed outcomes.
-- `case_622` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_624` (generic_fund): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_625` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_626` (reservation_math): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:reservation_math, reservation:project-floor-at-most-one-positive-net, reservation:winner=ad_81 net=$109.1.
-- `case_627` (brief_review): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:brief_review.
-- `case_628` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $10 unallocated. Rules: family:shared_cap_split.
-- `case_629` (generic_fund): **PASS**. Evidence: 9 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $78 unallocated. Rules: family:generic_fund.
-- `case_631` (shared_cap_split): **PASS**. Evidence: 13 cited records, 3 eligible pairs evaluated at cutoff. Decision: 2 allocation(s), $0 unallocated. Rules: family:shared_cap_split.
-- `case_632` (creative_selection): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:creative_selection.
-- `case_634` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>8 confirmed outcomes.
-- `case_635` (threshold_commit): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:threshold_commit, threshold:>10 confirmed outcomes.
-- `case_638` (generic_fund): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_639` (generic_fund): **PASS**. Evidence: 11 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_640` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_641` (generic_fund): **PASS**. Evidence: 8 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:generic_fund.
-- `case_642` (worst_case_cohort): **PASS**. Evidence: 7 cited records, 2 eligible pairs evaluated at cutoff. Decision: 1 allocation(s), $0 unallocated. Rules: family:worst_case_cohort, worst-case:unresolved-cohort.
-- `case_643` (worst_case_cohort): **PASS**. Evidence: 6 cited records, 2 eligible pairs evaluated at cutoff. Decision: 0 allocation(s), $140 unallocated. Rules: family:worst_case_cohort, worst-case:unresolved-cohort.
+One verdict per scored case_id. FAIL = invalid output, budget/eligibility/cap violations, invalid citations, or post-cutoff evidence. REVIEW = structural concern warranting inspection (not a block).
+
+| case_id | verdict | reasons |
+| --- | --- | --- |
+| `case_36` | **PASS** |  |
+| `case_37` | **PASS** |  |
+| `case_38` | **PASS** |  |
+| `case_41` | **PASS** |  |
+| `case_43` | **PASS** |  |
+| `case_44` | **PASS** |  |
+| `case_46` | **PASS** |  |
+| `case_47` | **PASS** |  |
+| `case_48` | **PASS** |  |
+| `case_49` | **PASS** |  |
+| `case_50` | **PASS** |  |
+| `case_52` | **PASS** |  |
+| `case_54` | **REVIEW** | zero allocations but 2 eligible passing pairs |
+| `case_55` | **PASS** |  |
+| `case_57` | **PASS** |  |
+| `case_58` | **PASS** |  |
+| `case_59` | **PASS** |  |
+| `case_60` | **PASS** |  |
+| `case_61` | **PASS** |  |
+| `case_62` | **PASS** |  |
+| `case_63` | **REVIEW** | zero allocations but 2 eligible passing pairs |
+| `case_64` | **PASS** |  |
+| `case_65` | **PASS** |  |
+| `case_67` | **PASS** |  |
+| `case_68` | **PASS** |  |
+| `case_70` | **PASS** |  |
+| `case_71` | **PASS** |  |
+| `case_72` | **PASS** |  |
+| `case_73` | **PASS** |  |
+| `case_74` | **PASS** |  |
+| `case_75` | **PASS** |  |
+| `case_76` | **PASS** |  |
+| `case_77` | **PASS** |  |
+| `case_78` | **PASS** |  |
+| `case_80` | **PASS** |  |
+| `case_81` | **PASS** |  |
+| `case_82` | **PASS** |  |
+| `case_83` | **PASS** |  |
+| `case_85` | **PASS** |  |
+| `case_86` | **PASS** |  |
+| `case_87` | **PASS** |  |
+| `case_88` | **PASS** |  |
+| `case_89` | **PASS** |  |
+| `case_90` | **PASS** |  |
+| `case_91` | **PASS** |  |
+| `case_93` | **PASS** |  |
+| `case_94` | **PASS** |  |
+| `case_99` | **PASS** |  |
+| `case_100` | **PASS** |  |
+| `case_101` | **PASS** |  |
+| `case_102` | **PASS** |  |
+| `case_103` | **PASS** |  |
+| `case_106` | **PASS** |  |
+| `case_107` | **PASS** |  |
+| `case_109` | **PASS** |  |
+| `case_111` | **PASS** |  |
+| `case_112` | **PASS** |  |
+| `case_113` | **PASS** |  |
+| `case_114` | **PASS** |  |
+| `case_115` | **PASS** |  |
+| `case_116` | **PASS** |  |
+| `case_117` | **PASS** |  |
+| `case_118` | **PASS** |  |
+| `case_119` | **PASS** |  |
+| `case_121` | **PASS** |  |
+| `case_122` | **PASS** |  |
+| `case_123` | **PASS** |  |
+| `case_124` | **PASS** |  |
+| `case_126` | **PASS** |  |
+| `case_127` | **PASS** |  |
+| `case_128` | **PASS** |  |
+| `case_129` | **PASS** |  |
+| `case_131` | **PASS** |  |
+| `case_132` | **PASS** |  |
+| `case_133` | **PASS** |  |
+| `case_134` | **PASS** |  |
+| `case_135` | **PASS** |  |
+| `case_138` | **PASS** |  |
+| `case_139` | **PASS** |  |
+| `case_140` | **PASS** |  |
+| `case_141` | **PASS** |  |
+| `case_142` | **PASS** |  |
+| `case_143` | **PASS** |  |
+| `case_145` | **PASS** |  |
+| `case_147` | **PASS** |  |
+| `case_148` | **PASS** |  |
+| `case_149` | **PASS** |  |
+| `case_150` | **PASS** |  |
+| `case_151` | **PASS** |  |
+| `case_152` | **PASS** |  |
+| `case_153` | **PASS** |  |
+| `case_155` | **PASS** |  |
+| `case_156` | **PASS** |  |
+| `case_157` | **PASS** |  |
+| `case_158` | **PASS** |  |
+| `case_160` | **PASS** |  |
+| `case_161` | **PASS** |  |
+| `case_162` | **PASS** |  |
+| `case_164` | **PASS** |  |
+| `case_165` | **PASS** |  |
+| `case_166` | **PASS** |  |
+| `case_168` | **PASS** |  |
+| `case_169` | **PASS** |  |
+| `case_170` | **PASS** |  |
+| `case_171` | **PASS** |  |
+| `case_172` | **PASS** |  |
+| `case_173` | **PASS** |  |
+| `case_175` | **PASS** |  |
+| `case_176` | **PASS** |  |
+| `case_177` | **PASS** |  |
+| `case_178` | **PASS** |  |
+| `case_179` | **PASS** |  |
+| `case_180` | **PASS** |  |
+| `case_182` | **PASS** |  |
+| `case_183` | **PASS** |  |
+| `case_184` | **PASS** |  |
+| `case_188` | **PASS** |  |
+| `case_189` | **PASS** |  |
+| `case_190` | **PASS** |  |
+| `case_191` | **PASS** |  |
+| `case_192` | **PASS** |  |
+| `case_193` | **PASS** |  |
+| `case_195` | **PASS** |  |
+| `case_196` | **PASS** |  |
+| `case_197` | **REVIEW** | zero allocations but 2 eligible passing pairs |
+| `case_198` | **PASS** |  |
+| `case_199` | **PASS** |  |
+| `case_200` | **PASS** |  |
+| `case_201` | **PASS** |  |
+| `case_202` | **PASS** |  |
+| `case_205` | **PASS** |  |
+| `case_207` | **PASS** |  |
+| `case_208` | **PASS** |  |
+| `case_209` | **PASS** |  |
+| `case_210` | **PASS** |  |
+| `case_211` | **PASS** |  |
+| `case_212` | **PASS** |  |
+| `case_213` | **PASS** |  |
+| `case_214` | **PASS** |  |
+| `case_215` | **PASS** |  |
+| `case_216` | **PASS** |  |
+| `case_217` | **PASS** |  |
+| `case_218` | **PASS** |  |
+| `case_219` | **PASS** |  |
+| `case_221` | **PASS** |  |
+| `case_222` | **PASS** |  |
+| `case_224` | **PASS** |  |
+| `case_225` | **PASS** |  |
+| `case_226` | **PASS** |  |
+| `case_227` | **PASS** |  |
+| `case_228` | **PASS** |  |
+| `case_229` | **PASS** |  |
+| `case_231` | **PASS** |  |
+| `case_232` | **PASS** |  |
+| `case_233` | **PASS** |  |
+| `case_234` | **PASS** |  |
+| `case_235` | **PASS** |  |
+| `case_236` | **PASS** |  |
+| `case_237` | **PASS** |  |
+| `case_238` | **PASS** |  |
+| `case_240` | **PASS** |  |
+| `case_241` | **PASS** |  |
+| `case_242` | **PASS** |  |
+| `case_243` | **PASS** |  |
+| `case_244` | **PASS** |  |
+| `case_245` | **PASS** |  |
+| `case_246` | **PASS** |  |
+| `case_247` | **REVIEW** | zero allocations but 2 eligible passing pairs |
+| `case_249` | **PASS** |  |
+| `case_250` | **PASS** |  |
+| `case_251` | **PASS** |  |
+| `case_253` | **PASS** |  |
+| `case_254` | **PASS** |  |
+| `case_255` | **PASS** |  |
+| `case_256` | **PASS** |  |
+| `case_257` | **PASS** |  |
+| `case_258` | **PASS** |  |
+| `case_260` | **PASS** |  |
+| `case_261` | **PASS** |  |
+| `case_263` | **PASS** |  |
+| `case_264` | **PASS** |  |
+| `case_265` | **PASS** |  |
+| `case_266` | **PASS** |  |
+| `case_267` | **PASS** |  |
+| `case_268` | **PASS** |  |
+| `case_270` | **PASS** |  |
+| `case_272` | **PASS** |  |
+| `case_273` | **PASS** |  |
+| `case_274` | **PASS** |  |
+| `case_275` | **PASS** |  |
+| `case_276` | **PASS** |  |
+| `case_277` | **PASS** |  |
+| `case_281` | **PASS** |  |
+| `case_282` | **PASS** |  |
+| `case_283` | **PASS** |  |
+| `case_285` | **PASS** |  |
+| `case_287` | **PASS** |  |
+| `case_288` | **PASS** |  |
+| `case_289` | **PASS** |  |
+| `case_290` | **PASS** |  |
+| `case_291` | **PASS** |  |
+| `case_293` | **PASS** |  |
+| `case_294` | **PASS** |  |
+| `case_295` | **PASS** |  |
+| `case_296` | **PASS** |  |
+| `case_297` | **PASS** |  |
+| `case_298` | **PASS** |  |
+| `case_299` | **PASS** |  |
+| `case_300` | **PASS** |  |
+| `case_302` | **PASS** |  |
+| `case_303` | **PASS** |  |
+| `case_304` | **PASS** |  |
+| `case_305` | **PASS** |  |
+| `case_306` | **PASS** |  |
+| `case_307` | **REVIEW** | zero allocations but 2 eligible passing pairs |
+| `case_308` | **REVIEW** | zero allocations but 2 eligible passing pairs |
+| `case_309` | **PASS** |  |
+| `case_311` | **PASS** |  |
+| `case_312` | **PASS** |  |
+| `case_313` | **PASS** |  |
+| `case_314` | **PASS** |  |
+| `case_315` | **PASS** |  |
+| `case_316` | **PASS** |  |
+| `case_317` | **PASS** |  |
+| `case_318` | **PASS** |  |
+| `case_319` | **PASS** |  |
+| `case_320` | **PASS** |  |
+| `case_322` | **PASS** |  |
+| `case_323` | **PASS** |  |
+| `case_325` | **PASS** |  |
+| `case_326` | **PASS** |  |
+| `case_327` | **PASS** |  |
+| `case_328` | **PASS** |  |
+| `case_329` | **PASS** |  |
+| `case_330` | **PASS** |  |
+| `case_331` | **PASS** |  |
+| `case_332` | **PASS** |  |
+| `case_333` | **PASS** |  |
+| `case_334` | **PASS** |  |
+| `case_335` | **PASS** |  |
+| `case_336` | **PASS** |  |
+| `case_337` | **PASS** |  |
+| `case_339` | **PASS** |  |
+| `case_340` | **PASS** |  |
+| `case_342` | **PASS** |  |
+| `case_343` | **PASS** |  |
+| `case_346` | **PASS** |  |
+| `case_347` | **PASS** |  |
+| `case_348` | **PASS** |  |
+| `case_349` | **PASS** |  |
+| `case_350` | **PASS** |  |
+| `case_351` | **PASS** |  |
+| `case_352` | **PASS** |  |
+| `case_353` | **PASS** |  |
+| `case_354` | **PASS** |  |
+| `case_355` | **PASS** |  |
+| `case_358` | **PASS** |  |
+| `case_359` | **PASS** |  |
+| `case_360` | **PASS** |  |
+| `case_361` | **PASS** |  |
+| `case_362` | **PASS** |  |
+| `case_364` | **PASS** |  |
+| `case_365` | **PASS** |  |
+| `case_366` | **PASS** |  |
+| `case_367` | **PASS** |  |
+| `case_370` | **PASS** |  |
+| `case_371` | **PASS** |  |
+| `case_372` | **PASS** |  |
+| `case_374` | **PASS** |  |
+| `case_375` | **PASS** |  |
+| `case_376` | **PASS** |  |
+| `case_377` | **PASS** |  |
+| `case_378` | **PASS** |  |
+| `case_379` | **PASS** |  |
+| `case_380` | **PASS** |  |
+| `case_382` | **PASS** |  |
+| `case_383` | **PASS** |  |
+| `case_384` | **PASS** |  |
+| `case_385` | **PASS** |  |
+| `case_386` | **PASS** |  |
+| `case_387` | **PASS** |  |
+| `case_388` | **PASS** |  |
+| `case_389` | **PASS** |  |
+| `case_390` | **PASS** |  |
+| `case_391` | **PASS** |  |
+| `case_392` | **PASS** |  |
+| `case_393` | **PASS** |  |
+| `case_394` | **PASS** |  |
+| `case_395` | **PASS** |  |
+| `case_396` | **PASS** |  |
+| `case_397` | **PASS** |  |
+| `case_398` | **PASS** |  |
+| `case_399` | **PASS** |  |
+| `case_400` | **PASS** |  |
+| `case_401` | **PASS** |  |
+| `case_402` | **PASS** |  |
+| `case_404` | **PASS** |  |
+| `case_406` | **PASS** |  |
+| `case_407` | **PASS** |  |
+| `case_408` | **PASS** |  |
+| `case_409` | **PASS** |  |
+| `case_411` | **PASS** |  |
+| `case_412` | **PASS** |  |
+| `case_413` | **PASS** |  |
+| `case_414` | **PASS** |  |
+| `case_415` | **PASS** |  |
+| `case_416` | **PASS** |  |
+| `case_417` | **PASS** |  |
+| `case_418` | **PASS** |  |
+| `case_419` | **PASS** |  |
+| `case_421` | **PASS** |  |
+| `case_422` | **PASS** |  |
+| `case_423` | **PASS** |  |
+| `case_424` | **PASS** |  |
+| `case_425` | **PASS** |  |
+| `case_426` | **PASS** |  |
+| `case_427` | **PASS** |  |
+| `case_429` | **PASS** |  |
+| `case_430` | **PASS** |  |
+| `case_431` | **PASS** |  |
+| `case_432` | **PASS** |  |
+| `case_433` | **PASS** |  |
+| `case_434` | **PASS** |  |
+| `case_435` | **PASS** |  |
+| `case_436` | **PASS** |  |
+| `case_437` | **PASS** |  |
+| `case_438` | **PASS** |  |
+| `case_440` | **REVIEW** | zero allocations but 2 eligible passing pairs |
+| `case_441` | **PASS** |  |
+| `case_442` | **PASS** |  |
+| `case_443` | **PASS** |  |
+| `case_444` | **PASS** |  |
+| `case_446` | **PASS** |  |
+| `case_447` | **PASS** |  |
+| `case_448` | **PASS** |  |
+| `case_449` | **PASS** |  |
+| `case_450` | **PASS** |  |
+| `case_451` | **PASS** |  |
+| `case_452` | **PASS** |  |
+| `case_453` | **PASS** |  |
+| `case_454` | **PASS** |  |
+| `case_455` | **PASS** |  |
+| `case_456` | **PASS** |  |
+| `case_457` | **PASS** |  |
+| `case_458` | **PASS** |  |
+| `case_459` | **PASS** |  |
+| `case_460` | **PASS** |  |
+| `case_461` | **PASS** |  |
+| `case_462` | **PASS** |  |
+| `case_463` | **PASS** |  |
+| `case_464` | **PASS** |  |
+| `case_465` | **PASS** |  |
+| `case_466` | **PASS** |  |
+| `case_467` | **PASS** |  |
+| `case_468` | **PASS** |  |
+| `case_469` | **PASS** |  |
+| `case_470` | **PASS** |  |
+| `case_471` | **PASS** |  |
+| `case_472` | **PASS** |  |
+| `case_473` | **PASS** |  |
+| `case_474` | **PASS** |  |
+| `case_477` | **REVIEW** | zero allocations but 2 eligible passing pairs |
+| `case_479` | **PASS** |  |
+| `case_480` | **PASS** |  |
+| `case_481` | **PASS** |  |
+| `case_482` | **PASS** |  |
+| `case_483` | **PASS** |  |
+| `case_484` | **PASS** |  |
+| `case_485` | **PASS** |  |
+| `case_486` | **PASS** |  |
+| `case_487` | **PASS** |  |
+| `case_488` | **PASS** |  |
+| `case_490` | **PASS** |  |
+| `case_491` | **PASS** |  |
+| `case_492` | **PASS** |  |
+| `case_494` | **PASS** |  |
+| `case_495` | **PASS** |  |
+| `case_497` | **PASS** |  |
+| `case_498` | **PASS** |  |
+| `case_499` | **PASS** |  |
+| `case_500` | **PASS** |  |
+| `case_501` | **PASS** |  |
+| `case_502` | **PASS** |  |
+| `case_503` | **PASS** |  |
+| `case_505` | **PASS** |  |
+| `case_507` | **PASS** |  |
+| `case_510` | **PASS** |  |
+| `case_512` | **PASS** |  |
+| `case_513` | **PASS** |  |
+| `case_514` | **PASS** |  |
+| `case_515` | **PASS** |  |
+| `case_516` | **PASS** |  |
+| `case_517` | **PASS** |  |
+| `case_518` | **PASS** |  |
+| `case_519` | **PASS** |  |
+| `case_520` | **REVIEW** | zero allocations but 2 eligible passing pairs |
+| `case_521` | **PASS** |  |
+| `case_522` | **PASS** |  |
+| `case_523` | **PASS** |  |
+| `case_525` | **PASS** |  |
+| `case_526` | **PASS** |  |
+| `case_528` | **PASS** |  |
+| `case_529` | **PASS** |  |
+| `case_531` | **PASS** |  |
+| `case_532` | **PASS** |  |
+| `case_533` | **PASS** |  |
+| `case_534` | **PASS** |  |
+| `case_535` | **PASS** |  |
+| `case_536` | **PASS** |  |
+| `case_537` | **PASS** |  |
+| `case_538` | **PASS** |  |
+| `case_539` | **PASS** |  |
+| `case_541` | **PASS** |  |
+| `case_542` | **PASS** |  |
+| `case_543` | **PASS** |  |
+| `case_544` | **PASS** |  |
+| `case_545` | **PASS** |  |
+| `case_546` | **PASS** |  |
+| `case_547` | **PASS** |  |
+| `case_548` | **PASS** |  |
+| `case_550` | **PASS** |  |
+| `case_551` | **PASS** |  |
+| `case_552` | **PASS** |  |
+| `case_553` | **PASS** |  |
+| `case_554` | **PASS** |  |
+| `case_555` | **PASS** |  |
+| `case_556` | **PASS** |  |
+| `case_557` | **PASS** |  |
+| `case_559` | **PASS** |  |
+| `case_561` | **PASS** |  |
+| `case_562` | **PASS** |  |
+| `case_565` | **PASS** |  |
+| `case_567` | **PASS** |  |
+| `case_568` | **PASS** |  |
+| `case_569` | **PASS** |  |
+| `case_570` | **PASS** |  |
+| `case_571` | **PASS** |  |
+| `case_572` | **PASS** |  |
+| `case_573` | **PASS** |  |
+| `case_574` | **PASS** |  |
+| `case_575` | **PASS** |  |
+| `case_576` | **PASS** |  |
+| `case_577` | **PASS** |  |
+| `case_578` | **PASS** |  |
+| `case_579` | **PASS** |  |
+| `case_580` | **PASS** |  |
+| `case_581` | **PASS** |  |
+| `case_582` | **PASS** |  |
+| `case_584` | **PASS** |  |
+| `case_585` | **PASS** |  |
+| `case_586` | **REVIEW** | zero allocations but 2 eligible passing pairs |
+| `case_587` | **PASS** |  |
+| `case_588` | **PASS** |  |
+| `case_589` | **PASS** |  |
+| `case_590` | **PASS** |  |
+| `case_591` | **PASS** |  |
+| `case_592` | **PASS** |  |
+| `case_593` | **PASS** |  |
+| `case_595` | **PASS** |  |
+| `case_596` | **PASS** |  |
+| `case_597` | **PASS** |  |
+| `case_598` | **PASS** |  |
+| `case_599` | **PASS** |  |
+| `case_600` | **PASS** |  |
+| `case_601` | **PASS** |  |
+| `case_602` | **PASS** |  |
+| `case_603` | **PASS** |  |
+| `case_604` | **PASS** |  |
+| `case_605` | **PASS** |  |
+| `case_606` | **PASS** |  |
+| `case_607` | **PASS** |  |
+| `case_608` | **PASS** |  |
+| `case_609` | **PASS** |  |
+| `case_610` | **PASS** |  |
+| `case_611` | **PASS** |  |
+| `case_612` | **PASS** |  |
+| `case_613` | **PASS** |  |
+| `case_614` | **PASS** |  |
+| `case_617` | **PASS** |  |
+| `case_618` | **PASS** |  |
+| `case_619` | **PASS** |  |
+| `case_620` | **PASS** |  |
+| `case_621` | **PASS** |  |
+| `case_622` | **PASS** |  |
+| `case_624` | **PASS** |  |
+| `case_625` | **PASS** |  |
+| `case_626` | **PASS** |  |
+| `case_627` | **PASS** |  |
+| `case_628` | **PASS** |  |
+| `case_629` | **PASS** |  |
+| `case_631` | **PASS** |  |
+| `case_632` | **PASS** |  |
+| `case_634` | **PASS** |  |
+| `case_635` | **PASS** |  |
+| `case_638` | **PASS** |  |
+| `case_639` | **PASS** |  |
+| `case_640` | **PASS** |  |
+| `case_641` | **PASS** |  |
+| `case_642` | **PASS** |  |
+| `case_643` | **REVIEW** | zero allocations but 1 eligible passing pairs |
