@@ -1,2 +1,0 @@
-# Standard-library-only project. No third-party dependencies.
-# Runtime: Python >= 3.10.
