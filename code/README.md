@@ -84,9 +84,16 @@ the row:
   creative provenance (`ad_variant_id`, `source_id`).
 
 Verdicts are PASS, REVIEW (structural observation worth a human look), or FAIL
-(loud, blocks submission). `evaluation/evaluation.md` holds one line per scored
-case; `evaluation/usage_report.md` records the run's model calls and cost (zero
-for the deterministic path).
+(loud, blocks submission). `code/evaluation/evaluation.md` holds one reasoned
+verdict per scored case; `code/evaluation/usage_report.md` records the full-run
+provider/model/call/token/cost totals (zeros for the deterministic path);
+`code/evaluation/traces.jsonl` holds the scored per-case traces.
+
+## Prompts and configuration
+
+There are none: no model is called, so the package ships no prompt files, no
+API keys, and no runtime configuration. `requirements.txt` records the only
+dependency, the Python standard library.
 
 ## Known ceilings
 
@@ -103,9 +110,11 @@ for the deterministic path).
 
 Same input produces byte-identical `output.csv`: no timestamps, no randomness,
 stable sort keys (`case_id` file order, `(ad_id, scope_id)` tie-breaks), and
-money rounded to cents at emission. `evaluation/traces.jsonl` records, per case,
-the evidence ids actually retrieved and the decision produced; no tool call is
-claimed that did not happen.
+money rounded to cents at emission. `code/evaluation/traces.jsonl` records, per
+case, the evidence ids actually retrieved and the decision produced; no tool call
+is claimed that did not happen.
 
-`code.zip` (submission) contains `code/` plus `evaluation/`; `dataset/` is never
-included in the zip.
+`code.zip` contains this `code/` directory at its root, including
+`code/evaluation/` with both reports and the scored traces. `dataset/` is never
+included in the zip: place the kickoff `dataset/` next to `code/` after
+extracting, then run `python3 code/main.py all` from that root.

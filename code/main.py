@@ -54,7 +54,7 @@ def main(argv=None):
             for item in loud[:10]:
                 print("  ", item)
         if n_fail or loud:
-            print(f"{n_fail} cases failed (see evaluation/evaluation.md)")
+            print(f"{n_fail} cases failed (see code/evaluation/evaluation.md)")
             return 1
         print("EVALUATOR: no substantive failures")
 

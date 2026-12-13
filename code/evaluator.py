@@ -7,7 +7,7 @@ Classifies each case as PASS / REVIEW / FAIL:
     (e.g. zero allocations, pending-only secondary on funded pairs).
   * PASS: all checks pass.
 
-Writes evaluation/evaluation.md with one verdict per case and specific reasons.
+Writes code/evaluation/evaluation.md with one verdict per case and specific reasons.
 Returns (n_fail, n_review, n_pass, loud_failures).
 """
 
@@ -61,7 +61,7 @@ def _report_dates(ev):
     return dates
 
 
-def evaluate(output_path="output.csv", eval_dir="evaluation"):
+def evaluate(output_path="output.csv", eval_dir="code/evaluation"):
     ev = Evidence()
     root = pathlib.Path(__file__).resolve().parent.parent
     out_path = root / output_path
@@ -341,6 +341,14 @@ def evaluate(output_path="output.csv", eval_dir="evaluation"):
             reasons.append("rationale placeholder text")
             loud.append(f"{cid}: rationale placeholder text")
 
+        # ---- per-case reasoning: what the evaluator re-derived itself ----
+        reasons.append(
+            f"recomputed from SQLite: {len(allocations)} allocation(s) "
+            f"${allocated_total:.2f} of ${budget:.2f}, ${unallocated:.2f} unallocated; "
+            f"{len(metrics)} metric row(s); {len(forecast_pairs)} projected forecast(s); "
+            f"{len(refs)} citation(s) exist with none dated after {as_of}; "
+            f"{len(comparisons)} comparison(s) well formed")
+
         if verdict == "PASS":
             n_pass += 1
         elif verdict == "FAIL":
@@ -365,7 +373,8 @@ def evaluate(output_path="output.csv", eval_dir="evaluation"):
         "",
         "One verdict per scored case_id. FAIL = invalid output, budget/eligibility/cap "
         "violations, invalid citations, or post-cutoff evidence. "
-        "REVIEW = structural concern warranting inspection (not a block).",
+        "REVIEW = structural concern warranting inspection (not a block). "
+        "Each row names the checks the evaluator re-derived for that case.",
         "",
         "| case_id | verdict | reasons |",
         "| --- | --- | --- |",

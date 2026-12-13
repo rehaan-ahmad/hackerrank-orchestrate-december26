@@ -110,7 +110,7 @@ def test_evaluator_catches_substantive_errors():
     from evaluator import HEADER as EVAL_HEADER, evaluate
     tmp = pathlib.Path("/tmp/opencode/review_regressions")
     tmp.mkdir(parents=True, exist_ok=True)
-    rows = list(csv.DictReader(open(ROOT / "output.csv", encoding="utf-8")))
+    rows = [dict(r) for r in ROWS]
     target = next(r for r in rows if json.loads(r["decision_metrics_json"]))
     metrics = json.loads(target["decision_metrics_json"])
     metric = metrics[0]

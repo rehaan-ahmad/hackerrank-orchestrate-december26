@@ -35,7 +35,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from evidence import DATASET, Evidence, latest_per_delivery, is_dashboard_export
 from planner import Planner
-from run import build
+from run import build, render_csv
 from validate import HEADER, validate_rows
 
 ev = Evidence()
@@ -82,9 +82,9 @@ def close(a, b, tol=0.011):
 
 def test_schema_header_and_rows():
     """[C] Exact header, one row per scored case_id, UTF-8/LF output, no dup/missing cases."""
-    with open(pathlib.Path(__file__).resolve().parent.parent / "output.csv",
-              encoding="utf-8", newline="") as fh:
-        raw = fh.read()
+    # Assert on the writer's own output, not on a possibly stale artifact, so the suite
+    # also runs from a clean checkout before output.csv has been generated.
+    raw = render_csv(ROWS)
     # LF line endings only
     check("\r" not in raw, "output.csv must use LF line endings")
     # UTF-8 decodable

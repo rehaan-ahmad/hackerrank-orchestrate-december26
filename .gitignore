@@ -6,6 +6,7 @@ __pycache__/
 /evaluation/
 /log.txt
 /submission-stage/
+/agent-trace/
 /code.zip
 /chat_transcript.zip
 /agent-trace.zip
